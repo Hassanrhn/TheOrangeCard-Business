@@ -1,0 +1,30 @@
+name: Bug report
+description: Something is broken (errors, layout breaks, interactions not working).
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include console errors and a screenshot if possible.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS and viewport
+    validations:
+      required: true

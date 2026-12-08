@@ -1,0 +1,34 @@
+name: Design change
+description: Propose or hand off a change to the design (layout, component, motion, copy, tokens).
+title: "design: "
+labels: ["design"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+      description: Describe the change and the section(s) affected.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Problem, feedback or goal behind the change.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design reference
+      description: Figma frame link, screenshots or a prototype. Include desktop, tablet and phone where they differ.
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Hand-off readiness
+      options:
+        - label: All states defined (default, hover, pressed, focus, disabled, empty, error, loading as applicable)
+        - label: New values exist as tokens
+        - label: Motion described (trigger, range or duration, easing)
+        - label: Copy is final or listed as placeholder
+        - label: Accessibility notes added

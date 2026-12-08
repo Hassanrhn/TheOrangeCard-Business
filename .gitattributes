@@ -1,0 +1,8 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.woff2 binary
+# Reference snapshots are documentation, not source
+design/reference/** linguist-documentation
+docs/** linguist-documentation
+site/split/** linguist-generated

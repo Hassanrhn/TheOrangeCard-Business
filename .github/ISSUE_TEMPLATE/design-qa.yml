@@ -1,0 +1,47 @@
+name: Design QA finding
+description: The build does not match the approved design or the design system.
+title: "qa: "
+labels: ["design-qa"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section / component
+      placeholder: e.g. Hero story — dashboard morph
+    validations:
+      required: true
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport
+      multiple: true
+      options: ["Desktop 1440×900", "Small desktop 1280×720", "Tablet 820×1180", "Phone 390×844", "Phone 360×780"]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected (design)
+      description: Link the reference screen in docs/screens/ or the spec line.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual (build)
+      description: Screenshot or recording.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: ["Blocker — broken or inaccessible", "Major — clearly off-design", "Minor — polish"]
+    validations:
+      required: true
