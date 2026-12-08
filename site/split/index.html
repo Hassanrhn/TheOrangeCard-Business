@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TheOrangeCard — Card issuing and spend control for business</title>
+<meta name="description" content="Card issuing and spending platform that helps businesses create, launch and scale payment programs in weeks.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='36' rx='3' fill='%23FF6F00'/%3E%3Crect x='38' y='27' width='9' height='7' rx='1.2' fill='%23D9A94C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pl" id="pl" role="status" aria-live="polite" aria-label="Demo content loading"><div class="pl-stairs" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div><p class="pl-text"><span class="w"><span style="--j:0">TheOrangeCard</span></span></p></div>
+<div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 3 L23 10.5 L13.6 13.6 L10.5 23 Z" fill="#FF6F00" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="chip" viewBox="0 0 50 39"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D48A"/><stop offset=".32" stop-color="#D9AE55"/><stop offset=".55" stop-color="#F0CF80"/><stop offset=".78" stop-color="#C79A45"/><stop offset="1" stop-color="#E7C474"/></linearGradient><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x=".5" y=".5" width="49" height="38" rx="6.5" fill="url(#cg)" stroke="#8a6420" stroke-opacity=".55"/><g fill="none" stroke-linecap="round"><g stroke="#fff4d8" stroke-opacity=".55" stroke-width=".7" transform="translate(0 .6)"><path d="M.8 13.2H16.5M.8 25.8H16.5M33.5 13.2H49.2M33.5 25.8H49.2M16.5 .8V8.5M33.5 .8V8.5M16.5 30.5V38.2M33.5 30.5V38.2M25 8.5V30.5"/><rect x="16.5" y="8.5" width="17" height="22" rx="3.2"/></g><g stroke="#6b4a12" stroke-opacity=".7" stroke-width=".8"><path d="M.8 13.2H16.5M.8 25.8H16.5M33.5 13.2H49.2M33.5 25.8H49.2M16.5 .8V8.5M33.5 .8V8.5M16.5 30.5V38.2M33.5 30.5V38.2M25 8.5V30.5"/><rect x="16.5" y="8.5" width="17" height="22" rx="3.2"/></g></g><rect x=".5" y=".5" width="49" height="19" rx="6.5" fill="url(#cs)"/></symbol><symbol id="mark" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="1.6" fill="#FF6F00"/><rect x="4" y="9.4" width="3.6" height="2.9" rx=".6" fill="#E3BC66"/></symbol><symbol id="tocLogo" viewBox="-4 -3 449 69" overflow="visible"><path fill="currentColor" d="M0.5 0h12.5v3h-12.5ZM5 0h4v13h-4ZM16 0h3.2v13h-3.2ZM25.8 0h3.2v13h-3.2ZM16 5h13v3h-13ZM31 0h12v3h-12ZM31 0h3.6v13h-3.6ZM31 5h12v3h-12ZM31 10h12v3h-12ZM404.4 22.7 404.0 23.4 403.9 59.8 404.2 60.8 404.9 61.3 421.8 61.3 426.2 61.0 430.3 59.8 432.6 58.7 435.3 56.7 436.7 55.3 439.1 51.7 439.9 51.2 439.9 33.3 439.2 32.9 438.3 31.0 436.0 28.0 434.1 26.3 431.1 24.5 425.7 22.8 421.9 22.4 405.2 22.4ZM410.4 28.1 411.0 27.8 424.8 28.0 428.9 29.3 432.1 31.9 433.7 34.3 434.5 37.0 435.0 40.2 435.0 43.7 433.8 49.5 431.0 53.1 428.4 54.7 423.7 55.7 411.4 55.9 410.2 55.3 410.0 28.8ZM364.5 22.8 364.1 24.0 364.1 51.2 364.4 60.8 365.2 61.3 368.5 61.4 369.3 61.3 370.0 60.7 370.1 47.9 370.9 46.6 372.1 46.4 379.4 46.5 382.7 47.2 384.5 48.7 390.4 58.6 392.2 61.0 395.4 61.4 398.0 61.2 398.4 60.8 398.4 60.1 390.9 47.5 388.6 45.3 389.1 44.6 392.2 43.7 395.1 41.8 396.7 39.9 397.6 37.8 398.1 35.4 398.0 32.0 396.9 28.7 395.7 26.8 392.0 24.0 387.2 22.6 365.6 22.4ZM370.2 28.7 370.8 28.0 371.6 27.8 384.7 27.8 388.3 28.6 390.6 30.3 391.6 32.0 392.0 34.0 391.6 37.3 390.0 39.6 387.1 41.0 383.8 41.3 370.8 41.0 370.1 39.9ZM334.7 22.9 333.9 24.1 322.7 49.5 319.3 56.5 317.9 60.0 318.0 60.9 318.6 61.3 322.4 61.3 323.5 61.0 324.6 59.5 327.9 52.3 329.2 51.3 348.0 51.2 349.6 52.3 353.6 60.8 355.1 61.4 359.5 61.1 359.7 60.0 343.4 23.5 342.1 22.4 336.2 22.4ZM338.6 29.2 339.1 29.3 340.0 30.5 345.9 44.0 346.0 45.0 345.3 45.7 332.1 45.7 331.4 45.0 331.6 43.9 337.2 31.2ZM228.6 22.6 227.9 23.8 227.8 50.6 227.9 60.1 228.2 60.8 229.5 61.3 261.4 61.0 261.9 60.2 261.9 52.6 261.3 51.8 239.8 51.7 238.9 51.0 238.7 50.3 238.8 47.6 240.0 46.7 260.0 46.8 260.9 46.5 261.3 45.8 261.1 37.7 260.2 37.1 240.1 37.2 239.4 37.0 238.8 36.3 238.7 33.7 239.0 32.7 239.8 32.1 261.1 32.1 261.8 31.6 262.0 30.8 261.7 22.9 260.4 22.4ZM137.9 22.9 137.6 23.6 137.6 60.3 138.2 61.1 147.4 61.2 148.2 60.5 148.3 40.6 148.8 39.8 149.5 40.0 160.3 54.8 165.3 61.0 166.2 61.3 175.7 61.2 176.4 60.8 176.7 60.0 176.7 23.5 176.1 22.6 166.8 22.5 166.0 23.2 166.2 43.7 165.6 44.6 164.8 44.0 158.4 34.9 149.3 22.9 148.4 22.5 138.9 22.4ZM103.7 22.7 102.2 25.2 88.4 57.5 87.3 60.8 88.6 61.3 98.3 61.1 99.1 60.4 101.7 54.7 102.9 53.9 118.5 53.8 119.4 53.9 120.7 54.9 123.0 60.3 124.0 61.2 134.1 61.3 134.9 61.0 134.9 59.5 118.8 22.9 117.8 22.4 104.9 22.4ZM110.8 32.9 111.4 32.9 112.0 33.5 115.7 42.1 115.9 43.5 115.3 44.1 107.5 44.2 106.4 43.4 109.2 35.7 110.3 33.3ZM47.7 22.7 47.2 23.6 47.4 60.6 48.5 61.3 56.1 61.3 57.4 61.0 57.9 60.1 58.0 49.1 59.0 48.1 62.3 48.0 65.8 48.4 67.2 49.1 68.6 50.4 73.3 59.8 74.5 61.1 85.4 61.1 85.7 60.8 85.6 59.9 80.8 49.9 78.7 47.4 76.3 45.7 76.5 45.2 80.2 43.9 82.1 42.7 83.5 41.3 84.6 39.4 85.3 35.7 85.0 31.6 84.5 29.7 82.7 26.7 79.5 24.1 74.1 22.5 48.4 22.4ZM58.0 33.5 58.3 32.8 59.2 32.2 71.8 32.4 73.0 33.0 73.8 34.0 74.0 37.8 72.9 39.4 71.5 39.9 58.8 39.8 58.2 39.3 57.9 38.3ZM290.9 22.3 286.6 23.8 283.9 25.4 281.1 27.9 279.0 30.7 277.2 34.9 276.4 39.8 276.4 43.4 277.3 48.9 279.0 52.8 281.1 55.7 284.1 58.4 288.0 60.6 291.8 61.7 295.5 62.0 300.4 61.8 305.0 60.6 308.7 58.6 312.0 55.4 314.1 51.3 314.8 47.8 314.6 46.3 312.9 45.8 308.5 46.1 308.1 46.7 307.8 49.8 307.0 51.5 304.9 53.9 302.4 55.3 300.3 56.0 294.5 56.2 291.7 55.8 287.6 53.8 285.5 51.7 283.9 49.0 283.1 46.7 282.7 42.5 282.8 39.4 283.4 36.2 284.9 32.8 286.8 30.5 289.3 28.9 293.7 27.6 299.2 27.6 301.5 28.1 303.7 29.1 305.4 30.3 306.6 31.7 307.7 33.7 308.2 36.4 309.3 37.3 313.5 37.3 314.4 36.8 314.5 35.1 313.6 31.6 310.8 27.2 308.3 25.0 305.4 23.4 301.6 22.2 295.8 21.8ZM184.9 28.5 182.5 32.1 181.1 35.5 180.3 39.4 180.3 44.8 181.2 49.0 182.3 51.9 184.3 55.0 186.9 57.7 191.7 60.6 195.1 61.6 198.2 62.0 202.9 61.9 207.2 60.7 208.8 59.7 210.5 58.2 212.6 54.9 213.4 54.3 214.0 55.3 214.0 60.2 214.6 61.1 222.3 61.3 223.4 60.7 223.7 58.0 223.6 40.9 222.8 40.1 203.1 39.9 201.8 40.2 201.3 41.1 201.3 46.8 201.6 47.6 202.6 48.1 211.7 48.0 212.4 48.5 212.4 49.3 211.7 50.2 210.8 50.8 209.2 51.2 202.5 51.5 198.8 51.3 196.0 50.7 194.4 49.8 193.1 48.3 192.0 45.2 191.8 41.7 192.5 36.8 193.5 35.0 196.2 33.0 200.4 32.2 206.4 32.3 209.1 33.1 210.3 33.9 211.5 35.4 212.2 37.1 212.8 37.5 222.9 37.3 223.4 36.7 223.5 35.7 222.8 32.0 221.2 29.0 218.8 26.3 215.1 24.0 210.4 22.4 205.9 21.8 199.0 21.9 195.5 22.4 190.8 24.0 187.5 26.1ZM12.7 23.1 9.9 24.3 6.9 26.3 5.1 28.0 2.9 30.9 2.0 31.5 2.0 52.2 2.8 52.6 6.8 57.2 8.6 58.5 12.7 60.6 16.7 61.6 21.5 62.0 26.5 61.8 31.0 60.7 35.4 58.6 37.3 57.2 40.6 53.4 42.0 50.7 43.1 46.8 43.6 43.1 43.4 39.3 42.7 35.3 40.8 30.9 38.6 28.0 36.3 25.9 33.2 24.0 29.3 22.6 25.0 21.9 20.7 21.8 16.8 22.1ZM14.7 33.9 16.3 33.0 18.1 32.6 23.1 32.4 27.7 33.1 29.9 34.8 31.0 36.5 31.8 38.6 32.0 44.0 31.5 46.8 29.6 49.7 26.8 51.1 20.7 51.4 16.1 50.9 14.5 50.2 13.3 49.1 12.1 46.1 11.8 40.0 12.5 36.8Z"/></symbol></svg>
+
+<div class="root">
+
+<!-- ================= HERO ================= -->
+<div class="topwrap" id="topwrap"><nav class="topbar tn" aria-label="Main"></nav></div>
+
+<!-- ================= HERO STORY ================= -->
+<section class="story" id="story" aria-label="TheOrangeCard">
+  <div class="st-stage">
+    <div class="hglow" aria-hidden="true"></div><canvas class="stars" id="heroStars" aria-hidden="true"></canvas>
+    <div class="st-copy st-intro">
+      <span class="st-badge w"><b>Live in 5 markets</b>Virtual cards in seconds</span>
+      <h1><span class="w">The simplest card</span><span class="w">platform for business</span></h1>
+      <p class="st-sub w">Company cards for every team. Hold, spend and pay out in AED, USD, EUR and USDT.</p>
+      <div class="st-cta"><div class="st-main"><a class="btn hero-go" href="#start" data-connect="Get started">Get started</a><a class="btn hero-plans tlink" href="#pricing"><span class="tl-t">View plans</span><svg class="tl-a" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
+    </div>
+    <div class="st-press">
+      <div class="st-apps" role="group" aria-label="App downloads">
+        <a class="btn hero-app" href="#get-app" aria-label="Find the iOS download"><i class="ic-DzSTT" aria-hidden="true"></i>iOS</a>
+        <a class="btn hero-app" href="#get-app" aria-label="Find the Android download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17c0 .6.7 1 1.2.6l14-8.5c.5-.3.5-1 0-1.3l-14-8.5C5.7 2.5 5 2.9 5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 3.4L15 13M5.5 20.6L15 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Android</a>
+      </div>
+      <div class="press-logos"><div class="press-track"><img src="data:image/png;base64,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" alt="U.Today, International Business Times, BeInCrypto, Entrepreneur" width="789" height="32"></div></div>
+    </div>
+    <div class="st-copy st-pitch pa"><p><span class="ln">One account for</span><span class="ln">every team’s spend</span></p><small class="ln">Issue cards, set limits and reconcile payments from one business dashboard.</small></div>
+    <div class="st-copy st-pitch pb"><p><span class="ln">Spend controls for</span><span class="ln">every employee</span></p></div>
+    <h2 class="st-cap l"><span class="ln">Issue</span><span class="ln">as many</span><span class="ln">cards</span></h2>
+    <h2 class="st-cap r"><span class="ln">as your</span><span class="ln">business needs</span></h2>
+    <div class="st-halo" aria-hidden="true"><span class="hg"></span><span class="hr"></span></div>
+    <div class="st-ghosts" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="st-dash" aria-hidden="true">
+      <div class="db">
+        <aside class="db-side">
+          <span class="db-mark"><svg viewBox="0 0 24 24"><use href="#mark"/></svg></span>
+          <span class="db-ic on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>
+          <span class="db-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/></svg></span>
+          <span class="db-ic"><svg viewBox="0 0 24 24"><path d="M5 8.5h13l-3.5-3.5M19 15.5H6l3.5 3.5"/></svg></span>
+          <span class="db-ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>
+          <span class="db-ic"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span class="db-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0111 0M16 6.5a3 3 0 010 5.8M17.5 19a5 5 0 00-2.4-4.3"/></svg></span>
+          <span class="db-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></span>
+        </aside>
+        <div class="db-main">
+          <header class="db-head"><span class="db-ttl"><span class="db-logo"><svg viewBox="0 0 441 63"><use href="#tocLogo"/></svg></span><b>Dashboard</b></span><span class="db-tools"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5h4"/></svg><em></em></i><i><svg viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/></svg></i><span class="db-av">SW</span></span></header>
+          <div class="db-grid">
+            <div class="db-card"><div class="db-cardslot"></div></div>
+            <div class="db-tile db-acts">
+              <span><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i>Top up</span>
+              <span><i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></i>Send</span>
+              <span><i><svg viewBox="0 0 24 24"><path d="M5 8.5h13l-3.5-3.5M19 15.5H6l3.5 3.5"/></svg></i>Swap</span>
+              <span><i><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17"/></svg></i>Cards</span>
+            </div>
+            <div class="db-tile db-limit">
+              <div class="dl-h"><b>Daily limit</b><span>Today</span></div>
+              <strong>AED 2,500.00</strong><small>spent of AED 20,000</small>
+              <div class="dl-bar"><i></i><em>12.5%</em></div>
+            </div>
+            <div class="db-tile db-plans">
+              <div class="dl-h"><b>Team budgets</b><span class="add">+ Add budget</span></div>
+              <small>Total budgets</small><strong>AED 84,500</strong>
+              <div class="bp"><div class="bp-h"><i></i><b>Team travel</b></div><div class="bp-bar"><em style="width:52%"></em></div><div class="bp-f"><span>AED 5,200 spent</span><span>Budget AED 10,000</span></div></div>
+              <div class="bp"><div class="bp-h"><i></i><b>Software</b></div><div class="bp-bar"><em style="width:34%"></em></div><div class="bp-f"><span>AED 2,040 spent</span><span>Budget AED 6,000</span></div></div>
+            </div>
+            <div class="db-tile db-stat">
+              <div class="dl-h"><b>Statistic</b><span class="sel">This month ⌄</span></div>
+              <div class="ds-tabs"><span>Income <b>AED 23,500</b></span><span class="on">Expense <b>AED 3,500</b></span></div>
+              <div class="ds-donut"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#262626" stroke-width="14"/><circle cx="60" cy="60" r="46" fill="none" stroke="#FF6F00" stroke-width="14" stroke-dasharray="180 289" transform="rotate(-90 60 60)" stroke-linecap="round"/><circle cx="60" cy="60" r="46" fill="none" stroke="#FFA766" stroke-width="14" stroke-dasharray="60 289" stroke-dashoffset="-190" transform="rotate(-90 60 60)" stroke-linecap="round"/></svg><span><small>Total expense</small><b>AED 3,500</b></span></div>
+            </div>
+            <div class="db-tile db-act">
+              <div class="dl-h"><b>Recent</b><span>See all</span></div>
+              <div class="db-rows"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="db-dark"></div>
+    </div>
+    <div class="st-phone-scene">
+      <h2 class="st-title-m"><span class="ln">Issue as many cards</span><span class="ln"><em>as your business needs</em></span></h2>
+      <div class="st-phone-frame" aria-hidden="true">
+        <div class="st-phone"><div class="ph">
+      <div class="ph-sb">
+        <time datetime="09:41">9:41</time>
+        <div class="ph-isl"></div>
+        <div class="ph-sb-icons">
+          <svg class="ph-sb-signal" viewBox="0 0 18 12" fill="currentColor">
+            <rect x=".5" y="8" width="3" height="4" rx=".7"/>
+            <rect x="5" y="6" width="3" height="6" rx=".7"/>
+            <rect x="9.5" y="3.5" width="3" height="8.5" rx=".7"/>
+            <rect x="14" y="1" width="3" height="11" rx=".7"/>
+          </svg>
+          <svg class="ph-sb-wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+            <path d="M1.35 3.55a10.1 10.1 0 0 1 13.3 0M3.6 6.05a6.7 6.7 0 0 1 8.8 0M5.8 8.45a3.4 3.4 0 0 1 4.4 0"/>
+            <circle cx="8" cy="10.6" r=".85" fill="currentColor" stroke="none"/>
+          </svg>
+          <svg class="ph-sb-battery" viewBox="0 0 27 13" fill="currentColor">
+            <rect x=".75" y="1.25" width="23.5" height="10.5" rx="2.4" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+            <rect x="2.5" y="3" width="19" height="7" rx="1"/>
+            <rect x="25.25" y="4.6" width="1.35" height="3.8" rx=".6" opacity=".5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="ph-in">
+      <div class="ph-hd"><span class="ph-logo"><svg viewBox="0 0 441 63"><use href="#tocLogo"/></svg></span><i class="ph-sup"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/><path d="M18.5 19c0 1.5-2 2.5-5 2.5"/></svg></i></div>
+      <div class="ph-slot"></div>
+      <div class="ph-act"><span><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Top up</span><span><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6"/></svg></i>Send</span><span><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9l-2.5-2.5M13 10H4l2.5 2.5"/></svg></i>Swap</span><span><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="10" height="8" rx="1.5"/><path d="M3 7h10"/></svg></i>Cards</span></div>
+      <div class="ph-lab">RECENT</div>
+      <div class="ph-row"><i class="lg"><img src="data:image/jpeg;base64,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" alt="" width="36" height="36"></i><div><b>Figma</b><small>Software</small></div><em>−AED 540</em></div>
+      <div class="ph-row"><i style="background:#4a1a1a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5l7-2.2V5.2a1.5 1.5 0 013 0v6.1l7 2.2v1.8l-7-1.6v3.6l2 1.4v1.4L12 19.4l-3 .7v-1.4l2-1.4v-3.6l-8 1.6z"/></svg></i><div><b>Emirates</b><small>Team travel</small></div><em>−AED 3,280</em></div>
+      <div class="ph-row"><i style="background:#173a22"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></i><div><b>Top-up</b><small>Company account</small></div><em class="in">+AED 20,000</em></div>
+      <div class="ph-row"><i class="lg"><img src="data:image/jpeg;base64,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" alt="" width="36" height="36"></i><div><b>AWS</b><small>Cloud hosting</small></div><em>−AED 1,120</em></div>
+      <div class="ph-row"><i class="lg"><img src="data:image/jpeg;base64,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" alt="" width="36" height="36"></i><div><b>Careem</b><small>Client meals</small></div><em>−AED 96</em></div>
+    </div><div class="ph-tab" aria-hidden="true">
+        <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 01-1.5 1.5h-3.5V15h-6v5.5H5.5A1.5 1.5 0 014 19z"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M7 14.5h4"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h13l-3.5-3.5M19 15.5H6l3.5 3.5"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M8.5 8.8h7M12 8.8v7.4" stroke-linecap="round"/></svg></span>
+      </div><div class="ph-home" aria-hidden="true"></div></div></div>
+      </div>
+    </div>
+    <div class="st-deck" aria-hidden="true"></div>
+    <svg class="st-notes" aria-hidden="true"></svg>
+  </div>
+</section>
+
+
+<!-- ================= 01 PLATFORM ================= -->
+<section class="desc sheet" id="platform">
+  <div class="eyebrow fx" style="--fy:16px"><div class="l">The platform</div><div class="r hide-phone">TheOrangeCard for business</div></div>
+  <h2 class="rv io" data-split="words" data-blur="10px" data-y="48px" data-stagger="0.05">Every company card, issued and controlled from one place.</h2>
+  <div class="desc-copy"><p class="fx" style="--fy:28px">TheOrangeCard brings card issuing, account overviews and spending controls into one platform. Give every team member a virtual or physical card in minutes, set limits by person, team or category, and see every payment as it happens. Hold and pay out in AED, USD, EUR and USDT, and launch your card program in weeks, not months.</p></div>
+  <a class="explore fx" href="#how" style="--fy:20px">SEE HOW IT WORKS<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17L17 7"/></svg></span></a>
+  <div class="stats">
+    <div class="stat fx" style="--fd:0s"><div class="v">04</div><div class="k">Card types</div></div>
+    <div class="stat fx" style="--fd:.08s"><div class="v">04</div><div class="k">Account currencies</div></div>
+    <div class="stat fx" style="--fd:.16s"><div class="v">10×</div><div class="k">Higher limits on Pro</div></div>
+    <div class="stat fx" style="--fd:.24s"><div class="v">0%</div><div class="k">FX fee on EUR spend</div></div>
+  </div>
+</section>
+
+<!-- ================= 02 HOW IT WORKS ================= -->
+<section class="how sheet" id="how">
+  <div class="scene" id="dial"><div class="stage">
+    <div class="how-head"><div class="lab">How it works</div><h2>From setup to scaling, we make it simple.</h2><p class="how-sub-m">Get verified, set up your card program and start issuing cards to your teams, all in one place.</p></div>
+    <p class="how-sub hide-phone">Get verified, set up your card program and start issuing cards to your teams, all in one place.</p>
+    <div class="dial-art" aria-hidden="true">
+      <div class="dialwrap"><div class="r1"></div><div class="r2"></div><div class="dialrot"></div></div>
+      <div class="dcard"><div class="dglow"></div><div class="rz"></div></div>
+    </div>
+    <ol class="dstats" style="list-style:none;margin:0;padding:0">
+      <li class="dstat"><span class="ln"></span><div class="in"><div class="n">Step 01</div><div class="v">Onboard</div><div class="k">Fast KYC, KYB and AML checks</div></div></li>
+      <li class="dstat"><span class="ln"></span><div class="in"><div class="n">Step 02</div><div class="v">Configure</div><div class="k">Card type, design and rules</div></div></li>
+      <li class="dstat"><span class="ln"></span><div class="in"><div class="n">Step 03</div><div class="v">Issue</div><div class="k">Instantly, then scale globally</div></div></li>
+    </ol>
+  </div></div>
+</section>
+
+<!-- ================= 03 SECURITY ================= -->
+<section class="security" id="security">
+  <div class="sec-top">
+    <h2 class="rv io" data-split="chars" data-blur="10px" data-y="60px" data-stagger="0.05">Security</h2>
+    
+  </div>
+  <div class="sec-row">
+    <div class="sec-left">
+      <div class="sec-label"><span>Enterprise-grade protection</span></div>
+      <div class="sec-feats"><p><span class="sn">01</span>KYB, KYC and AML onboarding</p><p><span class="sn">02</span>Limits per card and category</p><p><span class="sn">03</span>Instant freeze and terminate</p><p><span class="sn">04</span>Live alerts for every payment</p></div>
+    </div>
+    <p class="scrolltext" id="scrollText">Keep your company and team data safe behind one central, digital shield. Every card carries its own limits, every payment is checked as it happens, and any card can be frozen or terminated from the dashboard in a single tap.</p>
+  </div>
+</section>
+
+<!-- ================= 04 SPEND ================= -->
+<section class="spend sheet" id="spend" aria-label="What teams pay for">
+  <div class="scene" id="journey"><div class="stage">
+    <div class="jglow" aria-hidden="true"></div><canvas class="stars" id="jStars" aria-hidden="true"></canvas>
+    <div class="uselist"></div>
+    <div class="jphotos" aria-hidden="true"></div>
+    <div class="jcard" aria-hidden="true"><div class="rz"></div></div>
+    <div class="jover" aria-hidden="true"></div>
+  </div></div>
+</section>
+
+<!-- ================= 05 KEY FACTS ================= -->
+<section class="facts" id="facts">
+  <div class="facts-title">
+    <h2 class="rv io" data-split="chars" data-blur="10px" data-y="30px" data-stagger="0.04">Key facts</h2>
+    <p>A snapshot of what one platform does for your business.</p>
+  </div>
+  <div class="fcards">
+    <div class="fcard fc-ink fx" style="--fd:0s">
+      <div class="lab" style="color:rgba(255,255,255,.8)">Wallets &amp; networks</div>
+      <div class="works">
+        <div><i class="ic-DzSTT"></i>Apple Pay</div>
+        <div><i class="ic-DR7zB"></i>Google Pay</div>
+        <div><span class="visa">VISA</span></div>
+        <div><span class="mc"><b></b><b></b></span>Mastercard</div>
+      </div>
+    </div>
+    <div class="fcard fc-grey fx" style="--fd:.1s">
+      <div class="lab" style="color:var(--grey-600)">Markets live</div>
+      <div class="fnum"><div class="circle"><div class="odo" data-text="5" data-delay="0"></div></div></div>
+      <div class="txt" style="color:var(--grey-600)">The UAE, Saudi Arabia, the UK, Germany and France.</div>
+    </div>
+    <div class="fcard fc-orange fx" style="--fd:.2s">
+      <div class="lab" style="color:var(--ink)">Higher limits</div>
+      <div class="fnum"><div class="circle"><div class="odo" data-text="10×" data-delay="0.1"></div></div></div>
+      <div class="txt" style="color:var(--ink)">Pro plan limits on every team card.</div>
+    </div>
+    <div class="fcard fc-grey fx" style="--fd:.3s">
+      <div class="lab" style="color:var(--grey-600)">Account currencies</div>
+      <div class="fnum"><div class="circle"><div class="odo" data-text="4" data-delay="0.2"></div></div></div>
+      <div class="txt" style="color:var(--grey-600)">Hold, spend and pay out in AED, USD, EUR and USDT.</div>
+    </div>
+  </div>
+  <div class="partners">
+    <div class="lab">What teams pay for with TheOrangeCard</div>
+    <ul class="paycloud" id="paycloud"></ul>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="tst sheet" id="testimonials" style="z-index:4">
+  <div class="tst-in">
+    <div class="tst-head">
+      <div class="lab">Testimonials</div>
+      <h2>What teams say<span>about TheOrangeCard.</span></h2>
+      <p>Finance, sales and operations leads on running their company cards with one platform.</p>
+    </div>
+    <div class="tr" id="tr" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Customer testimonials">
+      <div class="tr-arrows"><button type="button" class="prev" aria-label="Previous testimonial"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.5L6.5 9l4.5 4.5"/></svg></button><button type="button" class="next" aria-label="Next testimonial"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5L11.5 9 7 13.5"/></svg></button></div>
+      <div class="tr-bars"></div>
+      <blockquote class="tr-q" aria-live="polite"></blockquote>
+      <div class="tr-a"><img class="tr-av" alt="" width="64" height="64" decoding="async"><div><div class="tr-n"></div><div class="tr-b"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 TEAM STORIES ================= -->
+<section class="stories sheet" id="stories" aria-label="Team stories" style="z-index:5">
+  <div class="scene" id="ribbon"><div class="stage">
+    <div class="rb-note">Finance, sales and operations teams show how they spend with TheOrangeCard.</div>
+    
+    <div class="rb-word rb-w1" aria-hidden="true">BUILT FOR</div>
+    <div class="rb-word rb-w2" aria-hidden="true">EVERY <b>TEAM</b></div>
+    <div class="rb-layer" aria-hidden="true"></div>
+  </div></div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing sheet" id="pricing" style="z-index:6">
+  <div class="pr-in">
+    <div class="pr-head">
+      <div><span class="pr-badge">Pricing</span><h2>Clear pricing plans<br>that scale with your team</h2></div>
+      <a class="pr-link tlink" href="#contact" data-connect="Book a demo"><span class="tl-t">Book a demo</span><span class="tl-a" aria-hidden="true">→</span></a>
+    </div>
+    <div class="pr-grid"><article class="plan fx"><div class="plan-top"><span class="plan-name">Starter</span></div><div class="plan-price"><span class="amt">Free</span></div><p class="plan-desc">Everything your team needs to start.</p><a class="btn btn-dark" href="#start" data-connect="Pricing">Get started</a><ul class="plan-rows"><li>Spending limits: <span>Standard</span></li><li>Cashback boost: <span>None</span></li><li>Support: <span>In-app chat</span></li><li class="off"><span class="no"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>Card issue fees waived</li><li class="off"><span class="no"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>Spending insights</li><li class="off"><span class="no"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>Team cards, invoices and payouts</li><li class="off"><span class="no"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>Metal card included</li></ul></article><article class="plan fx"><div class="plan-top"><span class="plan-name">Growth</span><button class="yr" type="button" role="switch" aria-checked="false"><span class="sw"></span>Yearly</button></div><div class="plan-price"><span class="cur">AED</span><span class="amt" data-m="49" data-y="490">49</span><span class="per" data-m="/month" data-y="/year">/month</span></div><p class="plan-desc">Metal card included, with no FX margin.</p><a class="btn btn-dark" href="#start" data-connect="Pricing">Get started</a><ul class="plan-rows"><li>Spending limits: <span>5× standard</span></li><li>Cashback boost: <span>+1.0%</span></li><li>Support: <span>24/7 priority line</span></li><li><span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Card issue fees waived</li><li><span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Spending insights</li><li class="off"><span class="no"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>Team cards, invoices and payouts</li><li><span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Metal card included</li></ul></article><article class="plan fx feat"><div class="plan-top"><span class="plan-name">Pro<b>For teams</b></span><button class="yr" type="button" role="switch" aria-checked="false"><span class="sw"></span>Yearly</button></div><div class="plan-price"><span class="cur">AED</span><span class="amt" data-m="99" data-y="990">99</span><span class="per" data-m="/month" data-y="/year">/month</span></div><p class="plan-desc">Team cards, invoices and payouts in one place.</p><a class="btn btn-spec" href="#start" data-connect="Pricing"><canvas aria-hidden="true"></canvas><span>Get started</span></a><ul class="plan-rows"><li>Spending limits: <span>10× standard</span></li><li>Cashback boost: <span>+0.5%</span></li><li>Support: <span>Account manager</span></li><li><span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Card issue fees waived</li><li><span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Spending insights</li><li><span class="ck"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></span>Team cards, invoices and payouts</li><li class="off"><span class="no"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>Metal card included</li></ul></article></div>
+    <div class="pr-help"><span>Need help choosing a plan? Our team is happy to help.</span><a href="mailto:support@orangecard.com" class="copy-mail" data-copy="support@orangecard.com"><span class="tip" role="status" aria-live="polite"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="M2 4l6 4.5L14 4"/></svg>support@orangecard.com</a></div>
+    <p class="pr-note">Prices in AED. Yearly plans are billed once a year. Card fees, limits and availability vary by card and market.</p>
+  </div>
+</section>
+
+<!-- ================= 07 FAQ ================= -->
+<section class="faq sheet" id="faq" style="z-index:7">
+  <div class="faq-in">
+    <div class="faq-head">
+      <div class="lab">FAQ</div>
+      <h2>Good questions.<span>Clear answers.</span></h2>
+      <p>Get to know TheOrangeCard, from your first team card to a full card program.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" name="faq" open><summary>What is TheOrangeCard?<i aria-hidden="true"></i></summary><p>TheOrangeCard brings card issuing, account overviews and spending controls into one platform, so your business can give every team the cards it needs and keep every payment in view.</p></details>
+      <details class="faq-item" name="faq"><summary>Can I create cards for my team?<i aria-hidden="true"></i></summary><p>Yes. Card programs are built around teams: an individual card for each team member, clear spending limits and one overview of all activity.</p></details>
+      <details class="faq-item" name="faq"><summary>Which cards can we issue?<i aria-hidden="true"></i></summary><p>Orange Virtual is ready in seconds for online spend and Apple or Google Wallet. Orange Prepaid has its own balance for subscriptions and travel budgets. Orange Metal is a physical card with ATM access and 1% cashback, and Orange Travel has no FX fee on EUR spending.</p></details>
+      <details class="faq-item" name="faq"><summary>How do spending controls work?<i aria-hidden="true"></i></summary><p>Spending controls let your card program set limits and rules for each cardholder. They keep expenses organised and every purchase in line with your company’s policy.</p></details>
+      <details class="faq-item" name="faq"><summary>How long does onboarding take?<i aria-hidden="true"></i></summary><p>Automated KYC, KYB and AML checks verify your company quickly. Once you’re approved, configure your card program and start issuing your first cards straight away.</p></details>
+      <details class="faq-item" name="faq"><summary>Where is TheOrangeCard available?<i aria-hidden="true"></i></summary><p>Business accounts are live in the UAE, Saudi Arabia, the UK, Germany and France. Availability of each card varies by market.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 GET STARTED ================= -->
+<section class="start sheet" id="start" style="z-index:8">
+  <div class="scene" id="assemble"><div class="stage">
+    <div class="aglow" aria-hidden="true"></div><canvas class="stars" id="aStars" aria-hidden="true"></canvas>
+    <div class="ascards" aria-hidden="true">
+      <div class="wl"><div class="ph"><div class="ph-in wl-in">
+        <div class="wl-head"><b>Card</b><span class="wl-count">0 cards</span></div>
+        <div class="wl-stack"><div class="wl-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>Add a card</div></div>
+        <div class="wl-total"><small>Total balance</small><b>AED 0.00</b></div>
+      </div><div class="ph-isl"></div></div></div>
+      <div class="wfly"></div>
+    </div>
+    <div class="acta">
+      <h2 class="t">One platform. Every team card.</h2>
+      <p class="s">Launch your company’s card program in weeks, not months.</p>
+      <div class="b"><a class="btn btn-light" href="#start" data-connect="Get started">Get started</a><a class="btn btn-line" href="#contact" data-connect="Book a demo">Book a demo</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="contact" style="z-index:9">
+  <div class="ft-top">
+    <div class="ft-brand">
+      <a class="logo" href="#" aria-label="TheOrangeCard home"><svg viewBox="0 0 441 63" aria-hidden="true"><use href="#tocLogo"/></svg></a>
+      <p>Card issuing and spending platform for businesses.</p>
+    </div>
+    <div class="ft-cols">
+      <div class="ft-col"><h3>Platform</h3><a class="lnk" href="#platform">Overview</a><a class="lnk" href="#how">How it works</a><a class="lnk" href="#security">Security</a><a class="lnk" href="#spend">Spend</a></div>
+      <div class="ft-col"><h3>Company</h3><a class="lnk" href="#platform">About</a><a class="lnk" href="#contact" data-connect="Careers">Careers</a><a class="lnk" href="#contact" data-connect="General">Contact</a><a class="lnk" href="#contact" data-connect="Book a demo">Book a demo</a></div>
+      <div class="ft-col"><h3>Support</h3><a class="lnk" href="#faq">FAQ</a><a class="lnk" href="#contact" data-connect="Support">Help center</a><a class="lnk" href="#contact">Privacy policy</a><a class="lnk" href="#contact">Terms</a></div>
+    </div>
+  </div>
+  <div class="ft-app" id="get-app">
+    <div class="fa-copy"><div class="fa-lab">Get the app</div><h3>Run company spend from your phone.<span>On iOS and Android.</span></h3></div>
+    <div class="fa-badges">
+      <a class="store" href="#contact" aria-label="Download on the App Store"><i class="ic-DzSTT"></i><span><small>Download on the</small>App Store</span></a>
+      <a class="store" href="#contact" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17c0 .6.7 1 1.2.6l14-8.5c.5-.3.5-1 0-1.3l-14-8.5C5.7 2.5 5 2.9 5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.5 3.4L15 13M5.5 20.6L15 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><small>Get it on</small>Google Play</span></a>
+    </div>
+  </div>
+  <div class="ft-line"></div>
+  <div class="ft-row"><div class="ft-social"><a class="soc lnk" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933ZM17.61 20.644h2.039L6.488 3.24H4.3l13.31 17.404Z"/></svg>X</a><a class="soc lnk" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M12 16v-3.2a2.3 2.3 0 014.6 0V16M12 10.5V16"/></svg>LinkedIn</a><a class="soc lnk" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/></svg>Instagram</a><a class="soc lnk" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11.2l6 2.3 2.3 6.5 3.3-4.3 4.6 3.5z"/><path d="M9 13.5l12-9.5"/></svg>Telegram</a></div><p class="ft-end"><span class="c">© 2026 TheOrangeCard<span class="ft-dot" aria-hidden="true">·</span></span> Cards are issued by our partner banks. Fees, limits and availability vary by card and market.</p></div>
+</footer>
+
+</div>
+
+
+<div class="cx" id="cx" aria-hidden="true">
+  <div class="cx-bg" data-close></div>
+  <div class="cx-d" role="dialog" aria-modal="true" aria-labelledby="cxTitle">
+    <aside class="cx-side">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 441 63"><use href="#tocLogo"/></svg></span>
+      <h2>Connect<br>with us</h2>
+      <p>Tell us about your team and we’ll help you set up the right card program for your business.</p>
+    </aside>
+    <div class="cx-grab"><div class="cx-handle" aria-hidden="true"></div></div>
+    <button class="cx-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+    <div class="cx-main">
+      <div class="cx-form">
+        <div class="lab">Connect with us</div>
+        <h3 id="cxTitle">How can we help your team?</h3>
+        <form class="cx-f" novalidate>
+          <label class="fld"><span>Full name</span><input name="name" autocomplete="name" placeholder="e.g. Sara Ahmed" required><em>Please enter your name.</em></label>
+          <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" placeholder="name@company.com" required><em>Please enter a valid work email.</em></label>
+          <label class="fld full"><span>Company</span><input name="company" autocomplete="organization" placeholder="e.g. Atlas Trading LLC" required><em>Please enter your company name.</em></label>
+          <fieldset class="fld full"><legend>Team size</legend><div class="chips"><label><input type="radio" name="size" value="1–10"><span>1–10</span></label><label><input type="radio" name="size" value="11–50" checked><span>11–50</span></label><label><input type="radio" name="size" value="51–200"><span>51–200</span></label><label><input type="radio" name="size" value="201+"><span>201+</span></label></div></fieldset>
+          <fieldset class="fld full"><legend>I’m interested in</legend><div class="chips"><label><input type="radio" name="topic" value="Book a demo" checked><span>Book a demo</span></label><label><input type="radio" name="topic" value="Get started"><span>Get started</span></label><label><input type="radio" name="topic" value="Pricing"><span>Pricing</span></label><label><input type="radio" name="topic" value="Support"><span>Support</span></label><label><input type="radio" name="topic" value="Careers"><span>Careers</span></label><label><input type="radio" name="topic" value="General"><span>General</span></label></div></fieldset>
+          <label class="fld full"><span>Message <span style="color:var(--grey-600);font-weight:400">(optional)</span></span><textarea name="msg" placeholder="How many cards do you need, and what will your teams use them for?"></textarea></label>
+          <div class="cx-foot">
+            <label class="cx-consent" for="cxConsent">
+              <input id="cxConsent" name="consent" type="checkbox" required aria-labelledby="cxConsentText" aria-errormessage="cxConsentError">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>
+              <span id="cxConsentText">By sending this form you agree that TheOrangeCard may contact you about your enquiry.</span>
+              <span class="cx-consent-error" id="cxConsentError" hidden>Please check the box to continue.</span>
+            </label>
+            <button class="btn btn-or" type="submit">Send message</button>
+          </div>
+        </form>
+      </div>
+      <div class="cx-ok" role="status">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3 class="okt">Thanks!</h3>
+        <p>Your message is on its way. Our team will get back to you shortly.</p>
+        <button class="btn btn-dark" type="button" data-close style="background:var(--ink)">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="pn" id="pn" aria-label="Quick navigation">
+  <span class="pn-logo pn-surface"><a href="#" aria-label="TheOrangeCard home"><span class="pn-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg></span><span class="pn-wm"><svg viewBox="0 0 441 63" aria-hidden="true"><use href="#tocLogo"/></svg></span></a><span class="pn-rim"></span></span>
+  <div class="pn-bar pn-surface">
+    <div class="pn-track">
+      <ul class="pn-list"></ul>
+      <span class="pn-dot" aria-hidden="true"></span>
+    </div>
+    <span class="pn-rim"></span>
+  </div>
+  <a class="pn-cta" href="#start" data-connect="Get started"><canvas aria-hidden="true"></canvas><span>Get started</span></a>
+  <button class="pn-toggle pn-surface" type="button" aria-expanded="false" aria-controls="pnPanel" aria-label="Open menu"><span class="pn-burger" aria-hidden="true"><span class="pn-line t"></span><span class="pn-line b"></span></span><span class="pn-rim"></span></button>
+  <div class="pn-panel pn-surface" id="pnPanel"><ul class="pn-menu"></ul><span class="pn-rim"></span></div>
+</nav>
+
+<script src="main.js"></script>
+</body>
+</html>
